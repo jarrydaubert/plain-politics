@@ -18,11 +18,17 @@ const parliamentVsGovernmentExplainer: GlossaryRelatedExplainer = {
   slug: "parliament-vs-government"
 };
 
+const electionsAndRepresentationExplainer: GlossaryRelatedExplainer = {
+  label: "How elections turn local votes into Commons representation",
+  slug: "elections-and-representation"
+};
+
 export const glossaryTerms: GlossaryTerm[] = [
   {
     category: "Parliament",
     plainEnglish:
       "A Member of Parliament is the person elected to represent a House of Commons constituency.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "MP",
@@ -31,6 +37,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     category: "Elections",
     plainEnglish: "A constituency is a geographic area that elects one MP to the House of Commons.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "Constituency",
@@ -40,6 +47,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Parliament",
     plainEnglish:
       "The House of Commons is the elected chamber where MPs debate, scrutinise government, and vote on legislation.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "How Parliament works",
     sourceUrl: "https://www.parliament.uk/about/how/",
     term: "House of Commons",
@@ -129,6 +137,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Elections",
     plainEnglish:
       "First Past the Post is the voting system used for UK general elections, where the candidate with the most votes in a constituency wins.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "First Past the Post",
@@ -234,7 +243,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Parties",
     plainEnglish:
       "The Government is usually formed by the party, or parties, that can command support in the House of Commons and run government departments.",
-    relatedExplainers: [parliamentVsGovernmentExplainer],
+    relatedExplainers: [parliamentVsGovernmentExplainer, electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "Government",
@@ -245,7 +254,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Parties",
     plainEnglish:
       "The Opposition is made up of MPs and parties that are not in government. The largest opposition party is called the Official Opposition.",
-    relatedExplainers: [parliamentVsGovernmentExplainer],
+    relatedExplainers: [parliamentVsGovernmentExplainer, electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "Opposition",
@@ -266,6 +275,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Parties",
     plainEnglish:
       "The Prime Minister is the head of the UK Government and appoints ministers to run government departments.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "Prime Minister",
@@ -286,6 +296,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "Parliament",
     plainEnglish:
       "A backbencher is an MP or Lord who is not a government minister or opposition frontbench spokesperson.",
+    relatedExplainers: [electionsAndRepresentationExplainer],
     sourceName: "UK Parliament glossary",
     sourceUrl: "https://www.parliament.uk/site-information/glossary/",
     term: "Backbencher",

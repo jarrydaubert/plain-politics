@@ -112,6 +112,7 @@ describe("sitemap routes", () => {
     expect(routes).toContain("/glossary/pmqs");
     expect(routes).toContain("/explainers/what-is-pmqs");
     expect(routes).toContain("/explainers/how-commons-votes-work");
+    expect(routes).toContain("/explainers/elections-and-representation");
   });
 
   test("excludes redirects and removed placeholder routes", () => {

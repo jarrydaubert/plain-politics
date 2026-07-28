@@ -143,6 +143,15 @@ const model = [
         elect the Prime Minister. After the result, the Sovereign appoints as Prime Minister the
         person best placed to command the confidence of the House of Commons. In plain terms, that
         person must be able to keep enough support from MPs to govern.
+        <span className="block pt-2">
+          <Link
+            className="font-semibold text-[var(--accent)]"
+            href="/explainers/elections-and-representation"
+          >
+            See how constituencies, votes and Commons seats connect
+          </Link>
+          .
+        </span>
       </>
     ),
     evidence: [

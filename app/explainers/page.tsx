@@ -66,6 +66,28 @@ export default function ExplainersPage() {
         </span>
       </Link>
 
+      <Link
+        className="group mt-4 block rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 transition hover:border-[var(--accent)] hover:shadow-[var(--shadow-soft)]"
+        href="/explainers/elections-and-representation"
+      >
+        <span className="inline-flex rounded-md bg-[var(--surface-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--muted)]">
+          In depth
+        </span>
+        <h2 className="mt-4 font-serif text-2xl font-semibold">Elections and representation</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+          Follow a general-election vote from constituency and ballot to a winning MP, Commons
+          seats, Government formation and the formal appointment of a Prime Minister.
+        </p>
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]">
+          Read explainer
+          <ArrowRight
+            aria-hidden="true"
+            className="transition group-hover:translate-x-0.5"
+            size={15}
+          />
+        </span>
+      </Link>
+
       <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {explainers.map((explainer) => (
           <Link
