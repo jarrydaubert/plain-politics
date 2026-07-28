@@ -40,6 +40,16 @@ export default function MyAreaPage() {
             Your seat, your MP, a few recent public records and the words you might need to
             understand them.
           </p>
+          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+            New to constituencies?{" "}
+            <Link
+              className="font-semibold text-[var(--accent)]"
+              href="/explainers/elections-and-representation"
+            >
+              See how an election turns a local vote into Commons representation
+            </Link>
+            .
+          </p>
         </aside>
       </section>
 

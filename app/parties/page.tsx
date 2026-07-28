@@ -1,4 +1,5 @@
 import { AlertCircle, ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { SourceDataNote } from "@/components/source-data-note";
 import { StructuredData } from "@/components/structured-data";
@@ -38,6 +39,16 @@ export default async function PartiesPage() {
         lede="A beginner view of the current House of Commons party balance. This is not a policy profile or a prediction; it is a live public-record snapshot from UK Parliament."
         title="Parties"
       />
+      <p className="mt-5 max-w-3xl text-sm leading-6 text-[var(--muted)]">
+        Commons seats come from constituency wins, not a direct conversion of UK-wide vote share.{" "}
+        <Link
+          className="font-semibold text-[var(--accent)]"
+          href="/explainers/elections-and-representation"
+        >
+          See how elections turn local results into Commons seats
+        </Link>
+        .
+      </p>
 
       {snapshot.status === "available" ? (
         <>

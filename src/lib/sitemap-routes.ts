@@ -41,6 +41,12 @@ export function getSitemapRoutes(_now = new Date()): SitemapRoute[] {
       lastModified: contentReviewedAt,
       path: "/explainers/parliament-vs-government",
       priority: 0.75
+    },
+    {
+      changeFrequency: "monthly" as const,
+      lastModified: new Date("2026-07-27T00:00:00.000Z"),
+      path: "/explainers/elections-and-representation",
+      priority: 0.75
     }
   ];
 
