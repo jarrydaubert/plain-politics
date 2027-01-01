@@ -82,12 +82,11 @@ describe("Ink and Paper design system", () => {
 
   test("documents the canonical two-ground rules", async () => {
     const designSystem = await Bun.file("docs/brand/design-system.md").text();
-    const priorBrief = await Bun.file("docs/brand/ui-redesign-brief.md").text();
 
     expect(designSystem).toContain("## Two Grounds");
     expect(designSystem).toContain("## Retired Treatments");
     expect(designSystem).toContain("Status badges keep their own semantic backgrounds");
-    expect(priorBrief).toContain("Superseded on 2026-07-05");
+    expect(designSystem).toContain("Do not reintroduce ruled-paper margins");
   });
 });
 

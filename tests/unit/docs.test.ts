@@ -1,13 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { routeMetadata } from "@/lib/seo";
 
-const currentProductDocs = [
-  "README.md",
-  "docs/project/action-plan.md",
-  "docs/strategy/current-assessment.md",
-  "docs/strategy/v1.0.0-scope.md",
-  "docs/strategy/source-hooks.md"
-];
+const skills = [...new Bun.Glob(".claude/skills/*/SKILL.md").scanSync({ dot: true })];
+const guidance = ["README.md", "AGENTS.md", ...new Bun.Glob("docs/**/*.md").scanSync(), ...skills];
 
 describe("documentation drift", () => {
   test("README lists every indexed top-level public route", async () => {
@@ -21,6 +18,17 @@ describe("documentation drift", () => {
     }
   });
 
+  test("local guidance links resolve", async () => {
+    expect(skills.length).toBeGreaterThan(0);
+    for (const file of guidance) {
+      const content = await Bun.file(file).text();
+      for (const [, target] of content.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+        if (target.includes(":")) continue;
+        expect(existsSync(resolve(dirname(file), target)), `${file} → ${target}`).toBe(true);
+      }
+    }
+  });
+
   test("current product docs do not describe removed placeholder routes", async () => {
     const stalePatterns = [
       /policies placeholder/i,
@@ -30,9 +38,12 @@ describe("documentation drift", () => {
       /UK date\/time.*navbar/i
     ];
 
-    for (const path of currentProductDocs) {
+    for (const path of [
+      "README.md",
+      "docs/product/direction.md",
+      "docs/engineering/tech-stack.md"
+    ]) {
       const content = await Bun.file(path).text();
-
       for (const pattern of stalePatterns) {
         expect(content).not.toMatch(pattern);
       }
@@ -51,15 +62,31 @@ describe("documentation drift", () => {
     expect(liveJob).toContain("continue-on-error: true");
   });
 
-  test("current docs distinguish live source metadata from planned durable provenance", async () => {
+  test("current docs distinguish live source metadata from durable provenance", async () => {
     const readme = await Bun.file("README.md").text();
-    const sourceHooks = await Bun.file("docs/strategy/source-hooks.md").text();
-    const hookedSection = sourceHooks.split("## Candidate Next")[0] ?? sourceHooks;
-    const backlog = await Bun.file("docs/project/backlog.md").text();
+    const technical = await Bun.file("docs/engineering/tech-stack.md").text();
 
     expect(readme).not.toContain("in-memory provenance objects");
-    expect(hookedSection).not.toContain("Snapshot hash");
-    expect(hookedSection).not.toContain("Source excerpt path");
-    expect(backlog).not.toContain("Review the homepage visual direction");
+    expect(readme).toContain("process-local last-good fallback");
+    expect(technical).toContain("process-local last-good records");
+    expect(technical).toContain("Supabase migrations define database scaffolding");
+    expect(technical).not.toContain("Snapshot hash");
+    expect(technical).not.toContain("Source excerpt path");
+  });
+
+  test("delivery and editorial safeguards have explicit owners", async () => {
+    for (const path of ["README.md", "AGENTS.md", "docs/README.md"]) {
+      expect(await Bun.file(path).text()).toContain("Linear");
+    }
+    expect(existsSync("docs/project/backlog.md")).toBe(false);
+    const standard = await Bun.file("docs/methodology/editorial.md").text();
+    expect(standard).toContain("checked primary source");
+    expect(standard).toContain("equal scrutiny");
+    expect(standard).toContain("voting advice");
+    expect(standard).toContain("publisher retains final editorial responsibility");
+    expect(standard).toContain("second reviewer");
+    expect(await Bun.file("docs/methodology/privacy-baseline.md").text()).toContain(
+      "special-category data"
+    );
   });
 });

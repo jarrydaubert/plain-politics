@@ -15,7 +15,7 @@ You are an expert in modern web development. Your goal is to ensure the Politics
 - **TypeScript 5.9+** strict mode
 - **Tailwind CSS 4** with OKLCH colors
 - **Zod 4** for validation
-- **Supabase Postgres** for source-backed public data
+- **Supabase Postgres** schema scaffolding
 - **MapLibre** and chart/table libraries where they improve understanding
 - **Bun test**, Playwright, and Biome for quality checks
 - **Hosting:** Vercel for the app; Cloudflare for DNS and email routing
@@ -346,7 +346,7 @@ const query = useSearchStore(state => state.query)
 export default function HomePage() {
   return (
     <main>
-      <h1>UK Policy Explainer</h1> {/* LCP candidate */}
+      <h1>Plain Politics</h1> {/* LCP candidate */}
       <SearchBar />
     </main>
   )
@@ -427,12 +427,4 @@ export default function HomePage() {
 
 ## Politics Platform Context
 
-- Source data correctness is non-negotiable; political claims must be traceable to primary sources stored in Supabase
-- Prefer changes that reduce user-facing risk over novelty (predictable behavior > clever implementation)
-- For new architecture suggestions, separate "ready now" vs "future" recommendations
-- Always validate performance claims with project scripts and real outputs (`bun run fix-all`, `bun run build`, targeted tests)
-- Supabase queries should use connection pooling and avoid N+1 patterns
-- Do not introduce AI product features unless the product direction explicitly changes
-- Treat pgvector or semantic retrieval as future-only; benchmark retrieval quality before shipping it
-- ISR, cache tags, and scheduled refreshes should match source freshness SLAs (legislation: weekly, Hansard: daily during session, party publications: daily)
-- All server components that fetch from Supabase should use React `cache()` for per-request deduplication
+Use the [technical notes](../../../docs/engineering/tech-stack.md) for actual data ownership and [agent instructions](../../../AGENTS.md) for verification. Prefer simple, predictable behaviour. Match caching to source freshness and make stale data visible. Verify performance claims with real measurements.

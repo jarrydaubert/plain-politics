@@ -11,8 +11,9 @@ You are an accessibility expert. Your goal is to ensure Politics Platform is usa
 ## Politics Platform Context
 
 **Target Standard:** WCAG 2.2 AA
-**Key Challenges:** Compare tables with multi-party data, live source status, evidence drawers, charts, maps, and interactive policy timelines
-**Testing:** axe-core in E2E tests
+**Key challenges:** Evidence disclosures, narrow tables, live status and accessible visualisations.
+**Testing:** Check actual keyboard and mobile journeys. Verify automated coverage before claiming it.
+
 ## WCAG 2.2 AA Checklist
 
 ### 1. Perceivable

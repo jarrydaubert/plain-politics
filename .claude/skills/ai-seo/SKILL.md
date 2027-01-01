@@ -12,7 +12,7 @@ You are an expert in AI search optimization — the practice of making content d
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Read [product direction](../../../docs/product/direction.md) before asking questions.
 
 Gather this context (ask if not provided):
 
@@ -55,14 +55,9 @@ When presenting AI-SEO recommendations:
 
 For this project, verify these areas before proposing changes:
 
-- Bot/indexing controls: `robots.ts`, `llms.txt` route, `sitemap.ts`
-- Schema: shared `StructuredData` component
-- Freshness/citations on core SEO pages:
-  - Explainer pages (`/explain/[topic]`)
-  - Compare pages (`/compare/[issue]`)
-  - Policy tracker pages (`/policy/[party]/[policy]`)
-  - Future curated question pages (`/questions/[question]`), if added
-  - MP and Donor profile pages
+- Indexing controls in `app/robots.txt`, `app/llms.txt` and `app/sitemap.ts`
+- Metadata and structured data in `src/lib/seo.ts`
+- Dates and citations on guides, explainers, glossary entries and public records
 
 Use a claim matrix:
 
@@ -378,8 +373,6 @@ Monthly manual check:
 
 ## Tool Integrations
 
-For implementation, see the [tools registry](../../tools/REGISTRY.md).
-
 | Tool | Use For |
 |------|---------|
 | `semrush` | AI Overview tracking, keyword research, content gap analysis |
@@ -411,13 +404,4 @@ For implementation, see the [tools registry](../../tools/REGISTRY.md).
 
 ## Politics Platform Context
 
-- Primary answer-engine visibility surfaces: explainer pages, glossary pages, compare pages, MP profiles, party pages, and civic calendar articles
-- Optimize for citation quality and factual accuracy, not AI-output gaming
-- Keep structured data and on-page claims aligned with primary source data and current parliamentary session
-- Treat navigation decisions intentionally: many SEO pages are discoverable via internal links/sitemap rather than main nav
-- Every factual claim must have a traceable citation to a primary source (legislation.gov.uk, hansard.parliament.uk, Electoral Commission, etc.)
-- Source trust tiers: Tier 1 (legislation, Hansard, official statistics) > Tier 2 (institutional/party publications) > Tier 3 (quality journalism, academic)
-- Comparison pages already include structured tables — avoid proposing duplicate structures unless there is a proven gap
-- Do not recommend manipulative prompt-hack tactics or fabricated authority signals
-- Political neutrality is a hard requirement — content must not favour any party or position
-- `dateModified` and `lastVerified` signals are critical for political content freshness
+Use the [editorial standard](../../../docs/methodology/editorial.md). Make the answer and supporting primary evidence easy to find. Keep metadata consistent with the page, including dates, limits and territorial scope. Avoid hidden instructions, fabricated authority signals and claims of coverage the site lacks.

@@ -2,7 +2,7 @@
 
 Last updated: 2026-07-06
 
-This is the canonical visual direction for Plain Politics. It supersedes the notebook and highlighter treatment in the earlier redesign brief.
+Ink and Paper define the visual identity of Plain Politics.
 
 ## Two Grounds
 

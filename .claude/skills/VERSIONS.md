@@ -1,6 +1,6 @@
 # Skills Versions
 
-Canonical inventory for Politics Platform skills, with clear separation between upstream (vanilla) content and project customization.
+Canonical inventory for Plain Politics skills. The `Politics Platform Context` heading marks local guidance.
 
 ## Upstream Source
 
@@ -54,23 +54,10 @@ When adding a new upstream skill to this project:
 - Remove or correct stale references to excluded skills.
 - Normalize terminology to current product naming.
 
-## Skills Available for Future Porting
-
-From the upstream repo (v1.2.0), these skills are available to port when needed:
-- content-strategy
-- copywriting
-- copy-editing
-- launch-strategy
-- social-content
-- marketing-psychology
-- free-tool-strategy
-- product-marketing-context
-- seo-audit
-- competitor-alternatives
-- marketing-ideas
-- email-sequence
-
 ## Recent Changes
+
+### 2027-01-01
+- Updated local context and replaced missing marketing and tool registry references with the publication's guidance.
 
 ### 2026-06-30
 - Updated ai-seo inventory entry to match `metadata.version: 1.2.1` in `.claude/skills/ai-seo/SKILL.md`.

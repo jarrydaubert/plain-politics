@@ -12,7 +12,7 @@ You are an expert in programmatic SEO—building SEO-optimized pages at scale us
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Read [product direction](../../../docs/product/direction.md) before asking questions.
 
 Before designing a programmatic SEO strategy, understand:
 
@@ -238,37 +238,4 @@ Watch for: Thin content warnings, Ranking drops, Manual actions, Crawl errors
 
 ## Politics Platform Context
 
-The Politics Platform is a UK-focused, source-first political intelligence platform enabling readers to understand policy, voting records, and funding in UK politics. When working on pSEO for this project, use these established patterns:
-
-### Existing Page Patterns (Planned)
-- `/explain/[topic-slug]` — Glossary/explainer pages for political terms, laws, and policies (e.g. "what is the Windsor Framework", "what is section 24")
-- `/compare/[issue-slug]` — Party comparison pages per policy issue (e.g. "housing policy comparison", "NHS funding by party")
-- `/policy/[party]/[policy-slug]` — Individual party policy tracker pages with versioning and diff views
-- `/mp/[name-slug]` — MP profile pages with voting record, stated positions, donor data
-- `/donor/[entity-slug]` — Donor profile pages with donation history and recipient breakdown
-- `/questions/[question-slug]` — Curated plain-English answers for high-volume political questions, if added later
-
-### Key Implementation Details
-- All programmatic pages use `generateStaticParams()` where feasible; dynamic pages use ISR with revalidation
-- Canonical URLs set via metadata helper
-- Sitemap must include all programmatic pages
-- Schema markup via a shared `StructuredData` component (JSON-LD, server-rendered)
-- Source data from Supabase and the source registry; semantic retrieval is future-only unless explicitly re-approved
-
-### UK Political Keyword Landscape
-- Primary patterns: "what is [policy]", "[party] policy on [issue]", "UK [topic] explained", "how does [law] work"
-- Comparison: "[party] vs [party] on [issue]", "party policies compared"
-- MP/donor: "[MP name] voting record", "who funds [party]"
-- Seasonal: surges around Budget (autumn), King's Speech, general elections, by-elections, PMQs
-
-### Cannibalization Risk
-- `/explain/[topic]`, `/glossary`, and any future `/questions/[question]` pages may target overlapping queries - use clear intent separation: explain = reference article, glossary = definition, question = concise beginner answer
-- `/compare/[issue]` and `/policy/[party]/[policy]` serve different intents: compare = side-by-side multi-party, policy = single-party deep-dive. Keep content distinct.
-
-### Playbook Mapping
-| Playbook | Politics Platform Pattern | Example |
-|----------|--------------------------|---------|
-| Glossary | `/explain/[term]` | "what is prorogation" |
-| Comparisons | `/compare/[issue]` | "climate policy comparison" |
-| Profiles | `/mp/[name]`, `/donor/[entity]` | "Keir Starmer voting record" |
-| Directory | `/policy/[party]/[policy]` | "Labour housing policy" |
+Use [product direction](../../../docs/product/direction.md) and [editorial standards](../../../docs/methodology/editorial.md). Check actual routes, metadata and sitemap eligibility. Keep definitions and deeper explanations distinct. Only generate pages with a clear reader need, reviewed evidence and a sustainable correction path. Avoid thin pages, duplicated claims and unsupported search snippets.

@@ -1,77 +1,26 @@
-# AGENTS.md - Plain Politics
+# Plain Politics
 
-This file defines how coding agents should work in this repo. Keep it short and keep it true.
+Plain Politics is an independent British political information and education publication. Start with the [product direction](docs/product/direction.md) and [editorial standard](docs/methodology/editorial.md). Use the [documentation map](docs/README.md) for specific tasks.
 
-## Purpose
+## Authority
 
-UK-focused, source-first political information tracker with auditable public sources.
+- Linear is the sole delivery authority. Use Plain Politics in the JGF Projects workspace for unresolved scope, priorities, dependencies and acceptance. If unavailable, use the explicit authorising discussion and flag the gap. Never create a parallel queue.
+- Source, tests and configuration establish behaviour. Check primary sources for every factual claim. No source, no claim. Apply neutrality and accessibility checks to content and interfaces.
+- Keep plans, unpublished drafts, private evidence and personal data out of public branches, commits, issues, PRs and previews. Use only the public implementation and safe verification details in GitHub. Follow the [privacy rules](docs/methodology/privacy-baseline.md).
 
-## Priorities
+## Delivery
 
-- Source accuracy first: every factual claim must trace to a primary source.
-- Political neutrality: no party favouritism, enforced as operational QA.
-- Source-gated factual content: no source, no factual claim.
-- Accessibility + performance: ship fast and inclusive UI.
-- Privacy-safe defaults: special-category political data handled with extra care.
+1. Check current `origin/main`, working state, relevant guidance and affected paths. Define a bounded outcome with observable acceptance. Get independent challenge in a separate review context, resolve material findings and obtain explicit maintainer scope approval before editing. Record the decision in Linear or the authorising discussion.
+2. Use a short-lived branch. Preserve existing safeguards. Revisit review and approval for material changes. The publisher retains final editorial responsibility.
+3. Verify the outcome and obtain independent review of the final substantive diff. Use Claude for Codex-led work and a different model for Claude-led work. Resolve findings and repeat review after substantive fixes. Open a focused PR and check the final head and required checks.
+4. Stop for explicit maintainer merge approval. Keep auto-merge off. Respect repository protections and required reviews. Pause for failing checks, unresolved safety or accessibility issues, disputed evidence, destructive changes or unclear authority.
+5. After an approved merge, verify the merged revision and reconcile Linear. Confirm production separately when relevant. Delete only merged short-lived branches whose work is retained and prune stale remote references. Preserve open PRs, unique commits and long-lived branches.
 
-## Source Of Truth
+## Verification
 
-- Source trust framework: `docs/methodology/`
-- Data model: Supabase schema
-- Tax/financial data (if any): primary legislation or HMRC publications
-
-## Before You Change Code
-
-- Check existing patterns in the codebase.
-- Verify any political claims against primary sources.
-- Consider accessibility impacts.
-- Avoid leaking server env vars into client components.
-- Ensure political neutrality in any content or copy changes.
-
-## After You Change Code
-
-- Run `bun run fix-all` when you touch TS/JS/CSS.
-- Run `bun run test:no-coverage` (or the smallest relevant test for your change).
-- Bugs: add a regression test when it fits.
-- If you cannot run tests, say so explicitly in the PR/summary.
-
-## Delivery and Branch Hygiene
-
-- When a task explicitly authorises delivery, routine work completes implementation, validation, review, merge, and short-lived branch deletion.
-- Repository protection, required checks, and required reviews remain authoritative; never weaken or bypass them to deliver.
-- Completed green work uses a normal PR and does not remain draft or open without a concrete hold reason.
-- Use auto-merge when delivery is authorised and auto-merge is available.
-- Pause for failed checks, destructive changes, unresolved security, privacy, or accessibility issues, disputed political facts or neutrality decisions, or an explicit review requirement.
-- Delete merged short-lived branches and prune stale remote-tracking references.
-- Preserve branches with open PRs, commits not otherwise retained on `main`, or a documented long-lived purpose; confirm merged work contains or demonstrably supersedes a branch before deletion.
-- This section is not blanket authority to merge future tasks that do not explicitly authorise delivery.
-
-## Security Checks (When Relevant)
-
-- Scan for hardcoded secrets in `src/`.
-- Validate user input, especially search queries and public forms.
-- Do not log user queries or personal data.
-- Treat political opinion signals as special-category data under GDPR.
-
-## Tech Stack
-
-- Next.js 16, React 19, TypeScript 5.9+
-- Tailwind CSS 4, Zod 4
-- Supabase Postgres
-- MapLibre and chart/table libraries as needed
-- Bun test or Vitest, Playwright
-- Biome, Bun
-
-## Quick Commands
-
-```bash
-bun run dev                 # Start dev server
-bun run fix-all             # Format, lint, typecheck
-bun run test:no-coverage    # Fast tests
-bun run test                # Full tests with coverage
-bun run test:e2e            # Playwright E2E
-bun run build               # Production build
-```
+- Use `bun run fix-all` for TS, JS or CSS changes. Run `bun run test:no-coverage` or the smallest relevant tests. Add a regression test for a reproducible bug where appropriate.
+- Run `bun run check:repo` for repository checks, `bun run build` for production and `bun run test:e2e` for deterministic journeys. Live-source checks are separate. Report gaps explicitly.
+- Check source links, dates, accuracy, neutrality, privacy and failure states. For affected UI verify WCAG 2.2 AA, mobile and keyboard use, and measure relevant performance. Validate input, check for hardcoded secrets in `src/` and keep server variables private.
 
 ## Browser QA
 
@@ -81,51 +30,16 @@ bun run build               # Production build
 - Use `tests/e2e/fixtures/upstream-server.ts` for deterministic Parliament data during local visual checks.
 - After global overflow or header changes, verify the sticky header after scrolling and confirm root width equals viewport width at 390px.
 
-## Skills (Agent Reference)
+## Tools
 
-All skills have `## Politics Platform Context` sections with project-specific guidance, file paths, and what does/doesn't apply.
+Use relevant skills in `.claude/skills/` and follow the repository rules over generic examples. Use Vercel skills for deployment, configuration, verification, Next.js and security as needed. Require a concrete approved need for new services, accounts or AI product features. GBrain is optional local memory only. Never use it as evidence or as a delivery tracker.
 
-Skill docs live in `.claude/skills/`. Version history: `.claude/skills/VERSIONS.md`.
+<!-- BEGIN:nextjs-agent-rules -->
 
-### SEO & Content
-- `ai-seo` — search visibility and answer-engine optimisation, not product functionality
-- `programmatic-seo` — scaled page generation (explainers, compare pages, profiles)
-- `schema-markup` — JSON-LD structured data
+## This is NOT the Next.js you know
 
-### Engineering & Quality
-- `engineering` — Next.js/React/TS performance patterns and Supabase
-- `accessibility` — WCAG 2.2 AA compliance
-- `analytics-tracking` — privacy-safe analytics, Vercel Analytics, Speed Insights, and event tracking
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-### GBrain Policy
-- GBrain may be used as local operator memory for prior decisions, strategy, and reusable patterns.
-- Do not use GBrain as evidence for political claims, source freshness, legal/privacy decisions, or production behavior.
-- Do not store postcode lookups, raw search text, quiz answers, or political opinion signals in GBrain.
-- Canonical truth remains git, source files, approved docs, primary public sources, migrations, and verification artifacts.
-- Full policy: `docs/engineering/gbrain.md`.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-### Vercel Plugin Skill Policy
-- Use now: `deployments-cicd`, `vercel-cli`, `env-vars`, `verification`, `nextjs`, `react-best-practices`, `turbopack`, `vercel-functions`, and `vercel-firewall`.
-- Use later or with care: `next-cache-components`, `runtime-cache`, `vercel-storage`, `routing-middleware`, `marketplace`, `next-upgrade`, `auth`, `workflow`, and `shadcn`.
-- Avoid for v1: `ai-gateway`, `ai-sdk`, `chat-sdk`, `eve`, `vercel-agent`, `vercel-connect`, and `vercel-sandbox`; Plain Politics v1 has no AI product surface.
-- Removed locally from the Vercel plugin cache: `microfrontends`, `next-forge`, `bootstrap`, and `knowledge-update`.
-- Full audit: `docs/engineering/vercel-plugin-skills.md`.
-
-### Upstream Source
-Skills are sourced from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills). See `.claude/skills/VERSIONS.md` for sync history and available skills to port.
-
-### Available for Future Porting
-content-strategy, copywriting, launch-strategy, social-content, seo-audit, competitor-alternatives, marketing-psychology, free-tool-strategy, product-marketing-context, copy-editing, marketing-ideas, email-sequence, and others.
-
-## More Docs
-
-Start with:
-- `README.md` - Repo entry point and current state
-- `docs/product/prd-v2.md` - Product requirements
-- `docs/product/idea-brief.md` - Project brief and success metrics
-- `docs/project/backlog.md` - Only authoritative list of unfinished outcomes and phase order
-- `docs/README.md` - Documentation ownership and evergreen/history policy
-- `docs/engineering/tech-stack.md` - Technical baseline
-- `docs/strategy/` - Durable product direction, source inventories, and decision notes
-- `docs/reports/` - Dated assessments and historical delivery plans
-- `docs/market/` - Competitive landscape tracker
+<!-- END:nextjs-agent-rules -->
