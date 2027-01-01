@@ -12,7 +12,7 @@ You are an expert in analytics implementation and measurement. Your goal is to h
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Read [product direction](../../../docs/product/direction.md) before asking questions.
 
 Before implementing tracking, understand:
 
@@ -289,15 +289,7 @@ dataLayer.push({
 
 ## Tool Integrations
 
-For implementation, see the [tools registry](../../tools/REGISTRY.md). Key analytics tools:
-
-| Tool | Best For | MCP | Guide |
-|------|----------|:---:|-------|
-| **GA4** | Web analytics, Google ecosystem | ✓ | [ga4.md](../../tools/integrations/ga4.md) |
-| **Mixpanel** | Product analytics, event tracking | - | [mixpanel.md](../../tools/integrations/mixpanel.md) |
-| **Amplitude** | Product analytics, cohort analysis | - | [amplitude.md](../../tools/integrations/amplitude.md) |
-| **PostHog** | Open-source analytics, session replay | - | [posthog.md](../../tools/integrations/posthog.md) |
-| **Segment** | Customer data platform, routing | - | [segment.md](../../tools/integrations/segment.md) |
+For the site's analytics setup see the [operations guide](../../../docs/ops/domain-and-analytics.md).
 
 ---
 
@@ -309,51 +301,4 @@ For implementation, see the [tools registry](../../tools/REGISTRY.md). Key analy
 
 ## Politics Platform Context
 
-Plain Politics is a free civic information tool with no user accounts, no purchases, and no subscriptions. Analytics must help us improve beginner journeys without collecting political opinions, exact postcode inputs, raw search text, or other high-risk personal data.
-
-### Planned Analytics Stack
-- **Vercel Analytics** and **Vercel Speed Insights** in root layout for privacy-preserving product and performance signals
-- **Cloudflare Web Analytics** as a possible DNS-side supplement once the domain is live
-- **Plausible or Umami** only if we later need richer privacy-safe funnels
-- **No GA4 for v1** unless explicitly re-approved with consent gating and a documented reason
-- Shared tracking helper in a central analytics module so event names and redaction rules stay consistent
-
-### Consent Model
-- Prefer cookieless analytics that do not require a banner
-- If a cookie-based tool is ever added, default to denied storage until explicit consent
-- Never use ad pixels, retargeting tags, or political audience-building
-
-### Canonical Product Events
-| Funnel | Event | Key Properties |
-|--------|-------|----------------|
-| Starter Path | `starter_step_completed` | `step_id`, `page_type` |
-| My Area | `postcode_lookup_started` | `source` |
-| My Area | `postcode_lookup_completed` | `result_type`, `constituency_region` only if coarse and non-identifying |
-| Glossary | `glossary_term_viewed` | `term_slug`, `category` |
-| Parliament | `parliament_surface_viewed` | `surface`, `source_status` |
-| Sources | `source_catalogue_viewed` | `source_group` |
-| Content | `source_link_clicked` | `page_type`, `source_domain`, `source_tier` |
-| Content | `evidence_drawer_opened` | `page_type`, `claim_type` |
-| Platform | `methodology_viewed` | `section` |
-
-### Event Naming Rules
-- Canonical event list lives in project docs
-- Use `object_action` format, lowercase with underscores
-- Include context in properties, not event name
-- Every event alias must have a removal item in backlog
-
-### Privacy Constraints
-- No user accounts: do not introduce `user_id`, `plan_type`, or `account_id`
-- Never send exact postcode, raw query text, or political opinion answers to analytics
-- Never send personally identifying source URLs that could expose a research pattern
-- Use categorized, bucketed, or page-level fields instead of free text
-- Use centralized `trackEvent()` helper so redaction remains centralized
-
-### Success Metric Mapping
-| PRD Metric | Analytics Signal | Calculation |
-|------------|------------------|-------------|
-| Beginner journey completion | Starter path events | Completed steps / started sessions |
-| My Area usefulness | Lookup completion and subsequent navigation | Completed lookups with next-page engagement |
-| Source engagement | `source_link_clicked` and `evidence_drawer_opened` | Evidence interactions / eligible page views |
-| Freshness SLA >= 95% | Ingestion pipeline metrics, not analytics | % of sources updated within SLA |
-| 30-day return signal | Privacy-safe repeat-visit estimate where available | Returning visits without user-level political profiling |
+Use the [privacy rules](../../../docs/methodology/privacy-baseline.md) and [analytics procedure](../../../docs/ops/domain-and-analytics.md). Keep consent gating, avoid ad pixels and retargeting, and verify actual requests before drawing conclusions. Use only approved, non-identifying aggregate signals. Never send research patterns or sensitive URLs. Page views alone cannot establish comprehension.

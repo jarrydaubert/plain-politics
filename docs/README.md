@@ -1,44 +1,14 @@
 # Documentation
 
-This directory separates current product truth and operating procedure from delivery priorities and historical observations.
+[README](../README.md) describes the public site. [Product direction](product/direction.md) defines its purpose. [AGENTS.md](../AGENTS.md) governs changes. Linear owns unresolved work, scope, priority and acceptance. Git records implementation history.
 
-## Evergreen documentation policy
-
-| Document type | Owns |
+| Question | Authority |
 | --- | --- |
-| Runtime data | Current factual truth. Documentation does not duplicate changing political facts. |
-| Methodology | How truth is established, reviewed and presented. |
-| Runbooks | The current procedure for recurring work. |
-| ADRs | Decisions and consequences. Supersede an ADR rather than rewriting its history. |
-| `BACKLOG` | The only list of unfinished priorities, phase order, activation conditions and outcomes. |
-| Dated reports | Point-in-time observations and historical delivery records. |
-| Issues and PRs | Implementation detail, source evidence, discussion and verification. |
-| `README` | Product entry point, current public capability and setup. |
-| Generated status | Derived output that is never independently edited. |
+| What can we publish? | [Editorial standard](methodology/editorial.md) and [privacy rules](methodology/privacy-baseline.md) |
+| How do we handle errors? | [Corrections](ops/corrections.md) |
+| How do we present the publication? | [Design system](brand/design-system.md) and [logo](brand/logo.md) |
+| How does the site work? | [Technical notes](engineering/tech-stack.md), source code and tests |
+| How do we edit leadership records? | [Data decision](engineering/canonical-political-data-adr.md) and [editing procedure](ops/edit-canonical-political-data.md) |
+| How do we verify operations? | [Domain and analytics](ops/domain-and-analytics.md) |
 
-Evergreen documents change with the behaviour, decision or procedure they describe. Dated reports remain historical. No other document may maintain a competing roadmap or todo list.
-
-## Sections
-
-- `product/` - durable product requirements, audience framing and success measures.
-- `project/` - the authoritative evergreen backlog plus retirement pointers for historical plans.
-- `engineering/` - current technical baseline, architecture decisions, data model and maintenance guidance.
-- `ops/` - current operator runbooks.
-- `methodology/` - source trust, citation, neutrality, polling and privacy standards.
-- `quality/` - reusable release and feature-readiness gates.
-- `brand/` - current identity and visual-system guidance plus dated research inputs.
-- `market/` - competitive research and observations, never delivery priority.
-- `strategy/` - durable product direction, source inventories and decision notes, never delivery order.
-- `reports/` - dated assessments and historical delivery plans.
-
-## Canonical entry points
-
-- Product requirements: `product/prd-v2.md`
-- Idea brief: `product/idea-brief.md`
-- Unfinished priorities and order: `project/backlog.md`
-- Technical baseline: `engineering/tech-stack.md`
-- Documentation ownership: this file
-
-## Root convention
-
-The repository root is reserved for entrypoint documentation, app/tooling configuration, lockfiles, environment examples and deploy configuration. Product, planning, methodology, strategy, quality, market, brand, report and engineering documentation belongs under `docs/`.
+Keep one owner for each rule. Update the relevant guidance when a durable decision or procedure changes. Use the code and reviewed sources for current facts. Keep unpublished research and delivery details private. Retain historical decisions in Git rather than maintaining parallel plans.

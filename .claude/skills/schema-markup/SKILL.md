@@ -12,7 +12,7 @@ You are an expert in structured data and schema markup. Your goal is to implemen
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Read [product direction](../../../docs/product/direction.md) before asking questions.
 
 Before implementing schema, understand:
 
@@ -179,31 +179,4 @@ You can combine multiple schema types on one page using `@graph`:
 
 ## Politics Platform Context
 
-Politics Platform is a UK-focused, source-first political intelligence platform using Next.js 16 + Supabase + Vercel. When working on structured data for this project:
-
-### Planned Implementation
-- Schema component: shared `StructuredData` component rendering JSON-LD server-side
-- All schemas use `<script type="application/ld+json">` in server-rendered HTML
-- XSS protection: escape `</script>` in JSON output
-- `Organization` schema emitted from root layout (appears on every page)
-
-### Active Schema Types (Target)
-- **Homepage**: `WebSite`, `Organization`, `SoftwareApplication`, `FAQPage`
-- **Explainer pages** (`/explain/[topic]`): `Article`, `BreadcrumbList`, `FAQPage` (if Q&A content present)
-- **Compare pages** (`/compare/[issue]`): `ItemList`, `BreadcrumbList`
-- **Policy tracker** (`/policy/[party]/[policy]`): `Article` with `dateModified`, `BreadcrumbList`
-- **MP profiles** (`/mp/[name]`): `Person`, `BreadcrumbList`
-- **Donor profiles** (`/donor/[entity]`): `Organization` or `Person`, `BreadcrumbList`
-- **Question pages** (future `/questions/[question]`): `FAQPage`, `BreadcrumbList`
-- **Blog posts**: `BlogPosting`, `BreadcrumbList`
-
-### Politics Platform-Specific Rules
-- `inLanguage: 'en-GB'` on all content schemas
-- No `aggregateRating` — only add when backed by real, verifiable reviews
-- `Organization.sameAs` should list verified social profiles only
-- `dateModified` is critical for policy pages — must reflect actual content update, not build time
-- `Article.author` should reference Plain Politics or a named human author only when there is a real editorial owner
-- Source citation URLs in schema should point to primary sources (legislation.gov.uk, hansard.parliament.uk) where applicable
-- `BreadcrumbList.item` must be canonical page URLs (no hash fragments)
-- No schema on `noindex` utility pages unless there is explicit business need
-- All monetary values in GBP where applicable
+Use the metadata helpers in `src/lib/seo.ts` and the visible page as the contract. Keep canonical URLs, language, source links and dates accurate. Distinguish publication from modification and review. Use a verified author or the publication as appropriate. Escape JSON-LD and respect indexing boundaries. Never invent ratings or imply absent coverage.

@@ -1,34 +1,9 @@
-# Privacy Baseline
+# Privacy
 
-## Purpose
+Keep browsing and lookup account-free. Treat political opinions and inferences as special-category data. Minimise collection and identifiers. Never put personal data, postcodes, raw searches, quiz answers or political signals in logs, analytics, prompts, operator memory, public issues or test evidence.
 
-Plain Politics handles political information and may process user interactions that reveal political opinions. Privacy-safe defaults are required before any implementation work.
+My Area sends the postcode to the lookup services described in the [privacy notice](https://plainpolitics.co.uk/privacy). Keep it out of the site URL and persistent storage. Use synthetic or public examples in checks.
 
-## Defaults
+For any interactive exploration, keep answers and results in device memory with a clear reset. Exclude them from URLs, sharing, telemetry and server requests. Verify the boundary by inspecting network traffic and storage.
 
-1. Let users browse and compare without an account.
-2. Keep the alignment quiz anonymous by default.
-3. Do not store political alignment, quiz answers, or inferred opinions without explicit consent.
-4. Minimise analytics events and avoid unnecessary identifiers.
-5. Do not log raw user questions unless there is a documented retention policy and redaction strategy.
-6. Strip unnecessary user-identifiable text before semantic caching.
-7. Provide access, deletion, correction, and export request paths before storing optional user data.
-
-## Review Gates
-
-Complete privacy review before:
-
-1. Personalisation features.
-2. Saved quiz or alignment results.
-3. Account creation.
-4. Newsletter or CRM integration.
-5. Donor, MP, or user-facing profile enrichment.
-6. Any analytics change that introduces persistent identifiers.
-
-## Documentation Required
-
-- Privacy notice
-- Retention policy
-- Consent event schema
-- DPIA scope note for political opinion signals
-- Privacy review note for each feature that processes political opinion signals
+Review privacy before adding identifiers, accounts, personalisation, newsletters, enrichment or new analytics. Require a data protection impact assessment, explicit consent boundaries and a published method before political alignment scoring or profiling. Before optional storage, establish lawful basis, retention, access, correction, export and deletion procedures. Never use political signals for targeting.
